@@ -150,7 +150,7 @@ main {position:relative;isolation:isolate;margin:26px auto 38px;width:min(var(--
 .title h1 span {display:block}
 [data-scene='1894'] .first {font-size:.37em;letter-spacing:.16em;text-transform:uppercase;margin:19px 0 0 .2em;font-weight:600}
 [data-scene='1894'] .second {margin-top:-.025em}
-.joke {margin:20px auto 0;max-width:32ch;font:600 clamp(18px,1.99vw,22px)/1.13 var(--serif);text-wrap:balance}
+.joke {margin:20px auto 0;max-width:32ch;font:600 clamp(18px,1.99vw,22px)/1.13 var(--serif);text-wrap:balance;white-space:pre-line}
 [data-scene=baar] .cover {background:#bcded9;overflow:hidden;border-bottom:6px solid #21514c}
 [data-scene=baar] .title {text-align:left;padding:12px 0 78px clamp(26px,5vw,60px)}
 [data-scene=baar] .kicker {color:#19483f;font-weight:800;letter-spacing:.085em}
@@ -165,7 +165,7 @@ main {position:relative;isolation:isolate;margin:26px auto 38px;width:min(var(--
 [data-scene=ussr] h1 {margin:13px 0 0;text-transform:uppercase;letter-spacing:-.028em;transform:rotate(-4deg) skew(-4deg);transform-origin:left bottom;line-height:1.06;font-size:clamp(76px,9.5vw,108px)}
 [data-scene=ussr] .first {text-shadow:2px 2px var(--paper),4px 4px #19374b}
 [data-scene=ussr] .second {font-size:.38em;color:var(--ink);padding-top:.23em;letter-spacing:.015em}
-[data-scene=ussr] .joke {max-width:35ch;line-height:1.24;white-space:pre-line}
+[data-scene=ussr] .joke {max-width:35ch;line-height:1.24}
 .dining {margin:0 var(--side);padding-block:0 5px}
 .rule {width:100%;height:var(--rule-height);position:relative;display:flex;align-items:center;gap:10px;justify-content:center;color:var(--gold)}
 .rule svg {flex:0 0 auto;width:150px;height:32px}
@@ -264,12 +264,13 @@ details {margin:0 auto;max-width:72ch}
   .eras {min-width:0;flex:1;gap:4px;padding:4px 0}.eras button {min-width:0;flex:1;font-size:14px;gap:6px;padding:0 9px}
   main {margin:12px auto 20px;width:calc(100% - 22px);border-width:4px}
   .title {padding-block:17px 5px}.kicker {font-size:9px;letter-spacing:.055em}
-  [data-scene=baar] .joke,[data-scene=ussr] .joke {font-size:12px;line-height:1.25;margin-top:12px}
+  [data-scene=baar] .title,[data-scene=ussr] .title {padding-bottom:6vw}
+  [data-scene=baar] .joke,[data-scene=ussr] .joke {font-size:12px;line-height:1.25;margin-top:12px;max-width:33vw}
   .intro {gap:12px}.intro .aside {max-width:26ch}
   tbody th,tbody td {font-size:14px;padding:10px 3px} thead th {font-size:11px;padding:11px 5px}
   tbody th [data-menu='1894'] {font-size:19px}.match-check {font-size:13px}
   .what {gap:8px}.what svg {width:35px;height:35px}
-  .joke {font-size:16px}
+  .joke {font-size:min(16px,2.6vw)}
   [data-scene='1894'] main::before {inset:10px}
   [data-scene='1894'] main {outline-offset:-8px}
   .corner {width:55px}.edge1 {left:5px;top:5px}.edge2 {right:5px;top:5px}.edge3 {right:5px;bottom:5px}.edge4 {left:5px;bottom:5px}
@@ -558,14 +559,14 @@ details {margin:0 auto;max-width:72ch}
   <g id="bottle" stroke="#19352f" stroke-width="2.7" stroke-linejoin="round">
     <path fill="#6c3418" d="M-15 0H15L19 83C21 114 39 112 40 143V259Q37 272 0 272T-40 259V143C-39 112-20 110-19 83Z"/>
     <path d="M-10 14-14 88Q-17 110-27 123V251" fill="none" stroke="#d58331" stroke-width="6"/>
-    <path fill="#eaad43" d="M-19 0 19 0 22 11-21 11Z"/><path d="M-19 16 17 16 19 57-18 57Z" fill="#f6e9be"/>
-    <path fill="#ba3324" d="M-19 19 17 19 18 35-19 35Z"/>
-    <path fill="#fff1c9" d="M-40 141Q0 113 40 141V229Q5 244-40 229Z"/>
-    <circle r="17" cy="144" fill="#c43226" stroke="none"/><use href="#swiss" transform="translate(-10 134) scale(.64)" color="#fff" stroke="none"/>
-    <path fill="#bf3620" d="M-46 164-40 155Q0 169 45 153L40 174-42 184Z" stroke="none"/>
-    <text x="1" y="194" fill="#16433b" stroke="none" font-family="Cormorant Garamond,serif" font-weight="700" text-anchor="middle" font-size="26">Baarer</text>
-    <text x="2" y="215" fill="#ad2a20" stroke="none" font-family="Golos Text,sans-serif" font-weight="800" text-anchor="middle" font-size="17" letter-spacing="2">BIER</text>
-    <path d="M12 22H1M-11 42 6 49M17 246V257" stroke="#f9d591" stroke-width="4"/>
+    <path fill="#eaad43" d="M-19 0H19L21 11H-21Z"/><path d="M-16 16H16L18 57H-18Z" fill="#f6e9be"/>
+    <path fill="#bf3620" stroke="none" d="M-15 22Q0 25 15 22L15.5 36Q0 39-15.5 36Z"/>
+    <path fill="#fff1c9" d="M-40 141Q0 113 40 141V229Q0 244-40 229Z"/>
+    <path fill="#bf3620" stroke="none" d="M-38.65 143Q0 155 38.65 143V159Q0 171-38.65 159Z"/>
+    <circle r="16" cy="152" fill="#bf3620" stroke="#fff1c9"/><use href="#swiss" transform="translate(-10 142) scale(.625)" color="#fff" stroke="none"/>
+    <text x="0" y="194" fill="#16433b" stroke="none" font-family="Cormorant Garamond,serif" font-weight="700" text-anchor="middle" font-size="26">Baarer</text>
+    <text x="1" y="215" fill="#ad2a20" stroke="none" font-family="Golos Text,sans-serif" font-weight="800" text-anchor="middle" font-size="17" letter-spacing="2">BIER</text>
+    <path d="M-11 42 6 49M17 246V257" stroke="#f9d591" stroke-width="4"/>
   </g>
   <g id="peas-tin" stroke="#243e44" stroke-width="2.8" stroke-linejoin="round">
     <path fill="#436c54" d="M-54 0H54V129Q5 148-54 129Z"/><path fill="#ffefbe" d="M-54 12H54V117Q10 138-54 119Z"/>
@@ -692,7 +693,7 @@ const menus = {
     tab: ['Эрмитажъ', 'Hermitage'], emblem: 'crown',
     place: ['Москва · Ресторанъ «Эрмитажъ»', 'Moscow · The Hermitage'],
     first: ['Салатъ', 'Salade'], second: ['Оливье', 'Olivier'],
-    joke: ['Подавать в хрустальной вазе. Цветы, если были, вынуть.', 'Serve in a crystal vase. Remove any flowers first.'],
+    joke: ['Подавать в хрустальной вазе.\nЕсли в ней стояли цветы — вынуть.', 'Serve in a crystal vase. Remove any flowers first.'],
     art: ['Усатый рак в короне и бабочке царит над хрустальной вазой с оливье.', 'A moustachioed crayfish in a crown and bow tie presides over a cut-glass bowl of salad.'],
     title: ['Что в вазе?', 'In the crystal bowl'],
     column: ['Заметки на полях', 'Notes in the margin'],
