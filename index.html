@@ -242,8 +242,8 @@ details {margin:0 auto;max-width:72ch}
   .enter .title {animation:sweep .44s ease-out}
   .enter .mascot {transform-box:fill-box;transform-origin:50% 95%;animation:nod .75s .13s ease-in-out}
   .enter tbody tr:not([data-state=keep]) td:last-child {animation:sweep .34s ease-out backwards;animation-delay:calc(min(var(--n),6)*26ms)}
-  @keyframes serve {from {opacity:.4;transform:translateX(16px) rotate(2deg)}}
-  @keyframes sweep {from {opacity:.35;transform:translateY(6px)}}
+  @keyframes serve {from {opacity:.4;transform:translateX(calc(var(--direction)*16px)) rotate(calc(var(--direction)*2deg))}}
+  @keyframes sweep {from {opacity:.35;transform:translateX(calc(var(--direction)*12px))}}
   @keyframes nod {0%,100% {transform:rotate(0)} 38% {transform:rotate(8deg)} 72% {transform:rotate(-4deg)}}
 }
 @media (prefers-color-scheme:dark) {
@@ -887,7 +887,7 @@ function drawTable(scene) {
 
 let copyTimer;
 const copyText = ['Скопировать ссылку на это меню', 'Copy link to this menu'];
-function render(animate) {
+function render(direction = 0) {
   const scene = root.dataset.scene;
   const menu = menus[scene];
   const english = root.lang === 'en';
@@ -928,7 +928,8 @@ function render(animate) {
   $('#manual').setAttribute('aria-label', pick(['Ссылка на меню', 'Link to this menu']));
   const main = $('main');
   main.classList.remove('enter');
-  if (animate) {
+  if (direction) {
+    main.style.setProperty('--direction', direction);
     void main.offsetWidth;
     main.classList.add('enter');
   }
@@ -940,8 +941,9 @@ function changeCard() {
   const pinned = $('table').getBoundingClientRect().top <= $('nav').getBoundingClientRect().bottom;
   const anchor = pinned && [...$('tbody').rows].find(row => !row.hidden && row.getBoundingClientRect().bottom > top);
   const offset = anchor && anchor.getBoundingClientRect().top;
+  const previous = choices.indexOf(root.dataset.scene);
   readCard();
-  render(true);
+  render(Math.sign(choices.indexOf(root.dataset.scene) - previous));
   if (anchor) {
     const row = $(`tr[data-item="${anchor.dataset.item}"]:not([hidden])`);
     if (row) window.scrollBy(0, row.getBoundingClientRect().top - offset);
@@ -985,7 +987,7 @@ $('#copy').addEventListener('click', async () => {
     manual.select();
   }
 });
-render(false);
+render();
 </script>
 <script type="text/plain" id="font-licences">
 Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
