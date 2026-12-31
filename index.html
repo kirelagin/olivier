@@ -951,13 +951,8 @@ function changeCard() {
 function switchMenu(scene, language = root.lang) {
   if (scene === root.dataset.scene && language === root.lang) return;
   const hash = '#' + scene + (language === 'en' ? '-en' : '');
-  try {
-    history.replaceState(null, '', hash);
-  } catch {
-    location.hash = hash;
-    return;
-  }
-  changeCard();
+  if (scene === root.dataset.scene) location.replace(hash);
+  else location.hash = hash;
 }
 for (const [index, button] of tabs.entries()) {
   button.addEventListener('click', () => switchMenu(button.dataset.id));

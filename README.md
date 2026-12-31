@@ -32,6 +32,9 @@ cp index.html public/
 Switch between the Hermitage, Baar, and the USSR. The left column stays in
 Moscow. Select “Changes only” in either later menu to hide unchanged ingredients.
 
+Use Back and Forward to revisit menus. Changing the language updates the
+current menu without adding a step to your browser’s history.
+
 On the web, “Copy link to this menu” keeps the selected menu and language.
 For example, append one of these fragments to the page address:
 
