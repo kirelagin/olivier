@@ -148,6 +148,7 @@ nav {position:sticky;inset-block-start:0;z-index:4;background:var(--nav);color:v
 .tools svg {width:18px;height:18px}
 @media(hover:hover) { .eras button:hover:not([aria-pressed=true]) {border-color:#fff8} .tools button:hover {color:var(--goldlight)} }
 main {position:relative;isolation:isolate;margin:26px auto 38px;width:min(var(--body-width),calc(100% - 56px));background:var(--paper);box-shadow:0 7px 30px #15080538;border:6px solid var(--paper)}
+main.swipeable {touch-action:pan-y pinch-zoom}
 [data-scene='1894'] main {outline:1px solid var(--gold);outline-offset:-11px;border-style:double;border-color:var(--gold)}
 [data-scene='1894'] main::before {content:'';position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none;z-index:1}
 .corner {width:clamp(66px,10vw,110px);position:absolute;z-index:2;pointer-events:none;fill:var(--paper);color:var(--gold)}
@@ -966,6 +967,35 @@ for (const [index, button] of tabs.entries()) {
     next.click();
   });
 }
+
+// Let the browser pan across the card when the reader has zoomed in.
+function updateSwipeArea() {
+  $('main').classList.toggle('swipeable', (window.visualViewport?.scale ?? 1) <= 1);
+}
+window.visualViewport?.addEventListener('resize', updateSwipeArea);
+updateSwipeArea();
+
+// A second finger, native scrolling, or pinch zoom cancels the swipe.
+let swipeStart;
+document.addEventListener('pointerdown', event => {
+  swipeStart = null;
+  if (event.pointerType !== 'touch' || !event.isPrimary) return;
+  if (!event.target.closest('.swipeable') || event.target.closest('a, button, input, label, summary')) return;
+  swipeStart = event;
+});
+document.addEventListener('pointercancel', () => { swipeStart = null; });
+document.addEventListener('pointerup', event => {
+  const start = swipeStart;
+  swipeStart = null;
+  if (start?.pointerId !== event.pointerId || !window.getSelection().isCollapsed) return;
+  const dx = event.clientX - start.clientX;
+  const dy = event.clientY - start.clientY;
+  // Require at least a tab’s height of travel, mostly horizontal.
+  if (Math.abs(dx) < 44 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+  const next = choices[choices.indexOf(root.dataset.scene) + (dx < 0 ? 1 : -1)];
+  if (next) switchMenu(next);
+});
+
 $('#lang').addEventListener('click', () => switchMenu(root.dataset.scene, root.lang === 'en' ? 'ru' : 'en'));
 $('#diff').addEventListener('change', setFilter);
 window.addEventListener('hashchange', changeCard);
