@@ -242,7 +242,7 @@ details {margin:0 auto;max-width:72ch}
   .enter .cover-art {animation:serve .48s cubic-bezier(.25,.8,.3,1)}
   .enter .title {animation:sweep .44s ease-out}
   .enter .mascot {transform-box:fill-box;transform-origin:50% 95%;animation:nod .75s .13s ease-in-out}
-  .enter tbody tr:not([data-state=keep]) td:last-child {animation:sweep .34s ease-out backwards;animation-delay:calc(min(var(--n),6)*26ms)}
+  .enter tbody td:last-child {animation:sweep .34s ease-out backwards;animation-delay:calc(min(var(--n),6)*26ms)}
   @keyframes serve {from {opacity:.4;transform:translateX(calc(var(--direction)*16px)) rotate(calc(var(--direction)*2deg))}}
   @keyframes sweep {from {opacity:.35;transform:translateX(calc(var(--direction)*12px))}}
   @keyframes nod {0%,100% {transform:rotate(0)} 38% {transform:rotate(8deg)} 72% {transform:rotate(-4deg)}}
